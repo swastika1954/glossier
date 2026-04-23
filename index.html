@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+*{
+    padding:0;
+    margin:0;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-sizing:border-box;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    padding:1rem;
+    gap:1rem;
+}
+
+#logo{
+    height:1rem;
+    width:6rem;
+}
+
+.midsec{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.8rem;
+    justify-content:center;
+}
+
+.addinfo{
+    display:flex;
+    gap:0.8rem;
+    flex-wrap:wrap;
+}
+
+.navbar a{
+    text-decoration:none;
+    color:black;
+    font-size:0.9rem;
+}
+
+.navbar a:hover{
+    text-decoration:underline;
+}
+
+/* HERO */
+.banner{
+    position:relative;
+    width:100%;
+    height:90vh;
+    overflow:hidden;
+}
+
+#banner{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* HERO CARD */
+.card{
+    position:absolute;
+    left:5%;
+    bottom:10%;
+    background:white;
+    padding:1.2rem;
+    width:320px;
+    border-radius:10px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* BUTTON */
+.btn-main{
+    padding:0.5rem 1rem;
+    border:1px solid black;
+    background:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn-main:hover{
+    background:black;
+    color:white;
+}
+
+/* SALE */
+.pg2{
+    margin-top:40px;
+}
+
+.navbar2{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:1rem;
+    max-width:1200px;
+    margin:0 auto;
+}
+
+/* PRODUCTS GRID */
+.section{
+  padding:60px 20px;
+}
+
+.title{
+  font-size:22px;
+  margin-bottom:20px;
+}
+
+.carousel{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:20px;
+  max-width:1200px;
+  margin:0 auto;
+}
+
+.card-product{
+  width:100%;
+  background:white;
+  border-radius:18px;
+  padding:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.05);
+  transition:0.3s;
+}
+
+.card-product:hover{
+  transform:translateY(-5px);
+}
+
+.img{
+  height:220px;
+  background:#eee;
+  border-radius:14px;
+  margin-bottom:10px;
+  overflow:hidden;
+}
+
+.img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:0.4s;
+}
+
+.card-product:hover img{
+  transform:scale(1.05);
+}
+
+.name{
+  font-weight:600;
+}
+
+.price{
+  margin-top:5px;
+  color:#333;
+}
+
+.colors{
+  display:flex;
+  gap:6px;
+  margin:8px 0;
+}
+
+.dot{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  border:1px solid #ccc;
+}
+
+.btn{
+  margin-top:10px;
+  padding:8px 12px;
+  border-radius:20px;
+  border:1px solid black;
+  background:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:black;
+  color:white;
+}
+
+/* CUBE SECTION */
+.pg3{
+  padding:60px 20px;
+}
+
+.pg3-wrapper{
+  max-width:1200px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:20px;
+}
+
+.cube{
+  position:relative;
+  width:100%;
+  aspect-ratio:1/1;
+  border-radius:18px;
+  overflow:hidden;
+}
+
+.cube img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:0.4s;
+}
+
+.cube:hover img{
+  transform:scale(1.05);
+}
+
+.cube-btn{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  padding:0.6rem 1.2rem;
+  border:1px solid white;
+  background:rgba(255,255,255,0.85);
+  cursor:pointer;
+  transition:0.3s;
+  font-weight:500;
+}
+
+.cube-btn:hover{
+  background:black;
+  color:white;
+  border-color:black;
+}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+  .carousel{
+    grid-template-columns:repeat(2, 1fr);
+  }
+
+  .pg3-wrapper{
+    grid-template-columns:repeat(2, 1fr);
+  }
+}
+
+@media (max-width:600px){
+  .carousel{
+    grid-template-columns:1fr;
+  }
+
+  .pg3-wrapper{
+    grid-template-columns:1fr;
+  }
+
+  .banner{
+    height:70vh;
+  }
+
+  .card{
+    width:85%;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:5%;
+  }
+
+  .navbar{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .navbar2{
+    flex-direction:column;
+    gap:10px;
+    text-align:center;
+  }
+}
+/* VIDEO SECTION */
+.pg4{
+  padding:80px 20px;
+}
+
+.video-section{
+  max-width:1200px;
+  margin:0 auto;
+  display:flex;
+  gap:40px;
+  align-items:center;
+}
+
+/* LEFT TEXT */
+.video-text{
+  flex:1;
+}
+
+.video-text h2{
+  font-size:28px;
+  font-weight:500;
+  line-height:1.4;
+  letter-spacing:0.5px;
+}
+
+/* RIGHT VIDEO */
+.video-box{
+  flex:3;
+  height:500px;
+  border-radius:18px;
+  overflow:hidden;
+}
+
+.video-box video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+  .video-section{
+    flex-direction:column;
+  }
+
+  .video-box{
+    height:400px;
+    width:100%;
+  }
+
+  .video-text h2{
+    font-size:22px;
+    text-align:center;
+  }
+}
+
+@media (max-width:600px){
+  .video-box{
+    height:300px;
+  }
+
+  .video-text h2{
+    font-size:18px;
+  }
+  .video-subtext{
+  margin-top:15px;
+  font-size:14px;
+  line-height:1.6;
+  color:#444;
+  max-width:90%;
+}
+
+.video-btn{
+  margin-top:20px;
+  display:inline-block;
+}
+
+/* mobile refinement */
+@media (max-width:600px){
+  .video-subtext{
+    text-align:center;
+    margin:15px auto 0;
+  }
+
+  .video-btn{
+    display:block;
+    margin:20px auto 0;
+  }
+}
+/* PG5 IMAGE GALLERY */
+.pg5{
+  padding:80px 20px;
+}
+
+.gallery{
+  max-width:1200px;
+  margin:0 auto;
+  display:flex;
+  gap:20px;
+  justify-content:space-between;
+  align-items:flex-end;
+}
+
+/* shared item styling */
+.gallery-item{
+  flex:1;
+  text-align:center;
+}
+
+.img-box{
+  width:100%;
+  overflow:hidden;
+  border-radius:14px;
+}
+
+/* DIFFERENT HEIGHTS */
+.item1 .img-box{
+  height:520px;
+}
+
+.item2 .img-box{
+  height:380px;
+}
+
+.item3 .img-box{
+  height:300px;
+}
+
+.img-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:0.4s ease;
+}
+
+.gallery-item:hover img{
+  transform:scale(1.05);
+}
+
+/* captions */
+.gallery-item p{
+  margin-top:12px;
+  font-size:14px;
+  font-weight:300;
+  letter-spacing:0.5px;
+}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+  .gallery{
+    flex-wrap:wrap;
+  }
+
+  .gallery-item{
+    flex:1 1 45%;
+  }
+}
+
+@media (max-width:600px){
+  .gallery{
+    flex-direction:column;
+  }
+
+  .item1 .img-box,
+  .item2 .img-box,
+  .item3 .img-box{
+    height:350px;
+  }
+  
+}
+
+}
+.pg5{
+  padding:80px 20px;
+}
+
+.gallery{
+  max-width:1200px;
+  margin:0 auto;
+  display:flex;
+  gap:20px;
+  justify-content:space-between;
+  align-items:flex-end;
+}
+
+.gallery-item{
+  flex:1;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
+
+.img-box{
+  width:100%;
+  overflow:hidden;
+  border-radius:14px;
+}
+
+.item1 .img-box{ height:520px; }
+.item2 .img-box{ height:380px; }
+.item3 .img-box{ height:300px; }
+
+.img-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:0.4s ease;
+}
+
+.gallery-item:hover img{
+  transform:scale(1.05);
+}
+
+.gallery-item p{
+  margin-top:12px;
+  font-size:14px;
+  font-weight:300;
+}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+  .gallery{
+    flex-wrap:wrap;
+  }
+
+  .gallery-item{
+    flex:1 1 45%;
+  }
+}
+
+@media (max-width:600px){
+  .gallery{
+    flex-direction:column;
+  }
+
+  .item1 .img-box,
+  .item2 .img-box,
+  .item3 .img-box{
+    height:350px;
+  }
+}
+/* FOOTER */
+.footer{
+  background:#f5f5f5;
+  padding:80px 20px;
+  position:relative;
+  overflow:hidden;
+}
+
+.footer-wrapper{
+  max-width:1200px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(6, 1fr);
+  gap:40px;
+}
+
+.footer-col{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-size:13px;
+}
+
+.footer-col a{
+  text-decoration:none;
+  color:#222;
+  transition:0.2s;
+}
+
+.footer-col a:hover{
+  text-decoration:underline;
+  color:black;
+}
+
+/* BIG SMILEY */
+.footer-graphic{
+  position:absolute;
+  right:-80px;
+  bottom:-80px;
+  width:300px;
+  opacity:0.08;
+}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+  .footer-wrapper{
+    grid-template-columns:repeat(3, 1fr);
+  }
+}
+
+@media (max-width:600px){
+  .footer-wrapper{
+    grid-template-columns:1fr;
+  }
+
+  .footer-graphic{
+    width:200px;
+    right:-50px;
+    bottom:-50px;
+  }
+}
+/* FOOTER BOTTOM BAR */
+.footer-bottom{
+  border-top:1px solid #ddd;
+  margin-top:50px;
+  padding-top:20px;
+  font-size:13px;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.footer-bottom-left{
+  color:#222;
+}
+
+.footer-bottom-right{
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.footer-bottom-right a{
+  text-decoration:none;
+  color:#222;
+  transition:0.2s;
+}
+
+.footer-bottom-right a:hover{
+  text-decoration:underline;
+}
+
+/* MOBILE */
+@media (max-width:600px){
+  .footer-bottom{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+/* NAV ITEM WRAPPER */
+.nav-item {
+  position: relative;
+}
+
+/* DROPDOWN CARD */
+.dropdown-card {
+  position: absolute;
+  top: 130%;
+  left: 0;
+  width: 220px;
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+
+  opacity: 0;
+  transform: translateY(10px);
+  visibility: hidden;
+  transition: 0.3s ease;
+  z-index: 999;
+}
+
+/* SHOW ON HOVER */
+.nav-item:hover .dropdown-card {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+/* DROPDOWN LINKS */
+.dropdown-card a {
+  display: block;
+  padding: 6px 0;
+  font-size: 13px;
+  text-decoration: none;
+  color: #222;
+}
+
+.dropdown-card a:hover {
+  text-decoration: underline;
+}
+
+/* MOBILE: ACCORDION STYLE */
+@media (max-width:600px){
+  .dropdown-card {
+    position: static;
+    box-shadow: none;
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    display: none;
+    padding-left: 10px;
+  }
+
+  .nav-item.active .dropdown-card {
+    display: block;
+  }
+}
+/* ===== THEME SWITCH ===== */
+.theme-switch {
+  position: relative;
+  width: 52px;
+  height: 26px;
+  margin-left: 10px;
+}
+
+.theme-switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: #e4e4e4;
+  border-radius: 50px;
+  transition: 0.3s ease;
+  display: flex;
+  align-items: center;
+  padding: 3px;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.theme-switch input:checked + .slider {
+  background: #222;
+}
+
+.theme-switch input:checked + .slider::before {
+  transform: translateX(26px);
+}
+
+.icon {
+  font-size: 12px;
+  position: absolute;
+}
+
+.sun {
+  left: 6px;
+}
+
+.moon {
+  right: 6px;
+}
+
+/* ===== DARK MODE ===== */
+body.dark {
+  background: #121212;
+  color: #f5f5f5;
+}
+
+body.dark .navbar,
+body.dark .card,
+body.dark .card-product,
+body.dark .footer,
+body.dark .dropdown-card {
+  background: #1c1c1c;
+  color: #f5f5f5;
+}
+
+body.dark a {
+  color: #f5f5f5 !important;
+}
+
+body.dark .btn-main,
+body.dark .btn {
+  background: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+}
+/* CART PAGE */
+.cart-page{
+  position:fixed;
+  top:0;
+  right:-100%;
+  width:100%;
+  max-width:450px;
+  height:100vh;
+  background:white;
+  box-shadow:-10px 0 30px rgba(0,0,0,0.1);
+  padding:20px;
+  transition:0.4s ease;
+  z-index:9999;
+  display:flex;
+  flex-direction:column;
+}
+
+.cart-page.active{
+  right:0;
+}
+
+.cart-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.cart-items{
+  flex:1;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+/* CART ITEM CARD */
+.cart-item{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  border:1px solid #eee;
+  padding:10px;
+  border-radius:10px;
+}
+
+.cart-item img{
+  width:60px;
+  height:60px;
+  object-fit:cover;
+  border-radius:8px;
+}
+
+.cart-info{
+  flex:1;
+}
+
+.qty{
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+.qty button{
+  border:1px solid black;
+  background:white;
+  width:25px;
+  height:25px;
+  cursor:pointer;
+}
+
+.remove{
+  background:none;
+  border:none;
+  color:red;
+  cursor:pointer;
+}
+
+.cart-total{
+  border-top:1px solid #eee;
+  padding-top:15px;
+}
+/* ADMIN LOGIN */
+.admin-login{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:99999;
+}
+
+.login-box{
+  background:white;
+  padding:30px;
+  border-radius:12px;
+  width:300px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+/* ADMIN PANEL */
+.admin-panel{
+  display:none;
+  padding:40px;
+}
+
+.admin-panel.active{
+  display:block;
+}
+
+.admin-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">
+        <img src="./logo.png" id="logo">
+    </div>
+
+    <div class="midsec">
+
+  <div class="nav-item">
+    <a href="#">SKINCARE</a>
+    <div class="dropdown-card">
+      <a href="#">Cleanser</a>
+      <a href="#">Moisturizer</a>
+      <a href="#">Serums</a>
+      <a href="#">SPF Protection</a>
+    </div>
+  </div>
+
+  <div class="nav-item">
+    <a href="#">MAKEUP</a>
+    <div class="dropdown-card">
+      <a href="#">Lip Gloss</a>
+      <a href="#">Foundation</a>
+      <a href="#">Blush</a>
+      <a href="#">Concealer</a>
+    </div>
+  </div>
+
+  <div class="nav-item">
+    <a href="#">BALMS</a>
+    <div class="dropdown-card">
+      <a href="#">Balm Dotcom</a>
+      <a href="#">Tinted Balms</a>
+      <a href="#">Hydration Care</a>
+    </div>
+  </div>
+
+  <div class="nav-item">
+    <a href="#">BODY</a>
+    <div class="dropdown-card">
+      <a href="#">Body Lotion</a>
+      <a href="#">Body Wash</a>
+      <a href="#">Body Oil</a>
+    </div>
+  </div>
+
+  <div class="nav-item">
+    <a href="#">FRAGRANCE</a>
+    <div class="dropdown-card">
+      <a href="#">Glossier You</a>
+      <a href="#">Perfume Mist</a>
+      <a href="#">Solid Perfume</a>
+    </div>
+  </div>
+
+  <div class="nav-item">
+    <a href="#">GLOSSIER GOODS</a>
+    <div class="dropdown-card">
+      <a href="#">Tote Bags</a>
+      <a href="#">Mugs</a>
+      <a href="#">Accessories</a>
+    </div>
+  </div>
+
+  <div class="nav-item">
+    <a href="#">SETS</a>
+    <div class="dropdown-card">
+      <a href="#">Skincare Sets</a>
+      <a href="#">Makeup Kits</a>
+      <a href="#">Gift Boxes</a>
+    </div>
+  </div>
+
+  <div class="nav-item">
+    <a href="#">SHOP ALL</a>
+    <div class="dropdown-card">
+      <a href="#">Best Sellers</a>
+      <a href="#">New Arrivals</a>
+      <a href="#">Limited Edition</a>
+    </div>
+  </div>
+
+</div>
+
+  <div class="addinfo">
+    UZ STORES LOG IN <span id="bag">BAG</span>
+  </div>
+  <label class="theme-switch">
+        <input type="checkbox" id="themeToggle">
+        <span class="slider">
+            <span class="icon sun"></span>
+            <span class="icon moon"></span>
+        </span>
+  </label>
+</div>
+
+<!-- HERO -->
+<div class="banner">
+    <img src="./download.jpg" id="banner">
+
+    <div class="card">
+        <p>GLOSSIER YOU SOIE</p>
+        <h5>YOU SMELL LIKE VACATION</h5>
+        <p>Our new skin-scent enhancer is inspired by warm, salty skin meeting cool evening air at dusk.</p>
+        <button class="btn-main">SHOP NOW</button>
+    </div>
+</div>
+
+<!-- SALE -->
+<div class="pg2">
+    <div class="navbar2">
+        <p>SPRING FEVER SALE</p>
+        <button class="btn-main">SHOP SALE</button>
+    </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="section">
+    <div class="title">Best Sellers</div>
+
+    <div class="carousel">
+
+        <!-- 9 CARDS -->
+        <div class="card-product">
+            <div class="img"><img src="./glowserum.webp"></div>
+            <div class="name">Glow Serum</div>
+            <div class="price">$24</div>
+            <div class="colors">
+                <div class="dot" style="background:pink"></div>
+                <div class="dot" style="background:beige"></div>
+                <div class="dot" style="background:white"></div>
+            </div>
+            <div>Hydrating / Glow</div>
+            <button class="btn">Add to Bag</button>
+        </div>
+
+        <div class="card-product">
+            <div class="img"><img src="./OIP.webp"></div>
+            <div class="name">Lip Balm</div>
+            <div class="price">$14</div>
+            <div class="colors">
+                <div class="dot" style="background:#f7c6c7"></div>
+                <div class="dot" style="background:#ffd1dc"></div>
+            </div>
+            <div>Shade: Rose</div>
+            <button class="btn">Add to Bag</button>
+        </div>
+
+        <div class="card-product">
+            <div class="img"><img src="./moist.webp"></div>
+            <div class="name">Moisturizer</div>
+            <div class="price">$28</div>
+            <div class="colors">
+                <div class="dot" style="background:#fff"></div>
+                <div class="dot" style="background:#eee"></div>
+            </div>
+            <div>Hydrating Model</div>
+            <button class="btn">Add to Bag</button>
+        </div>
+
+        <div class="card-product"><div class="img"><img src="./haloscope.webp"></div><div class="name">Vitamin Serum</div><div class="price">$26</div><button class="btn">Add to Bag</button></div>
+        <div class="card-product"><div class="img"><img src="./gsuit.webp"></div><div class="name">Cherry Balm</div><div class="price">$15</div><button class="btn">Add to Bag</button></div>
+        <div class="card-product"><div class="img"><img src="./balm.webp"></div><div class="name">Night Cream</div><div class="price">$30</div><button class="btn">Add to Bag</button></div>
+        <div class="card-product"><div class="img"><img src="./brow.webp"></div><div class="name">SPF Lotion</div><div class="price">$22</div><button class="btn">Add to Bag</button></div>
+        <div class="card-product"><div class="img"><img src="./lashslick.webp"></div><div class="name">Mint Balm</div><div class="price">$13</div><button class="btn">Add to Bag</button></div>
+        <div class="card-product"><div class="img"><img src="./futuredew.webp"></div><div class="name">Hydra Gel</div><div class="price">$27</div><button class="btn">Add to Bag</button></div>
+
+    </div>
+</div>
+
+<!-- CUBE SECTION -->
+<div class="pg3">
+    <div class="pg3-wrapper">
+
+        <div class="cube">
+            <img src="./gh.webp">
+            <button class="cube-btn">SHOP SALE</button>
+        </div>
+
+        <div class="cube">
+            <img src="./hfui.webp">
+            <button class="cube-btn">SHOP FRAGRANCE</button>
+        </div>
+
+    </div>
+</div>
+<!-- VIDEO SECTION -->
+<div class="pg4">
+    <div class="video-section">
+  
+      <!-- LEFT TEXT -->
+      <div class="video-text">
+        <h2>
+          Your favorite scents that will grow with you no matter where you are in your personal evolution.
+        </h2>
+      
+        <p class="video-subtext">
+          Discover evolving fragrances designed to move with your story — soft, timeless, and deeply personal.
+        </p>
+      
+        <button class="btn-main video-btn">
+          Explore Collection
+        </button>
+      </div>
+  
+      <!-- RIGHT VIDEO -->
+      <div class="video-box">
+        <video autoplay muted loop playsinline>
+          <source src="./zuZOROhP5W2b0il6Blj7+z0Xgcp1oZnw.mp4" type="video/mp4">
+        </video>
+      </div>
+  
+    </div>
+  </div>
+</div>
+<!-- IMAGE GALLERY SECTION -->
+<div class="pg5">
+
+    <div class="gallery">
+  
+      <!-- IMAGE 1 (TALL) -->
+      <div class="gallery-item item1">
+        <div class="img-box">
+          <img src="./photo_2026-04-23_18-00-13.jpg" alt="">
+        </div>
+        <p>Get ready to meet the attraction of you.</p>
+      </div>
+  
+      <!-- IMAGE 2 (MEDIUM) -->
+      <div class="gallery-item item2">
+        <div class="img-box">
+          <img src="./photo_2026-04-23_18-01-32.jpg" alt="">
+        </div>
+        <p>Africa sails away with Glossier You Soie.</p>
+      </div>
+  
+      <!-- IMAGE 3 (SHORT/WIDE) -->
+      <div class="gallery-item item3">
+        <div class="img-box">
+          <img src="./photo_2026-04-23_18-01-44.jpg" alt="">
+        </div>
+        <p>Up the vacation glow with Futuredew Solid.</p>
+      </div>
+  
+    </div>
+  
+  </div>
+<!-- FOOTER -->
+<div class="footer">
+
+  <div class="footer-wrapper">
+
+    <div class="footer-col">
+      <a href="#">After Baume</a>
+      <a href="#">Balm Dotcom</a>
+      <a href="#">Body Hero Exfoliating Bar</a>
+      <a href="#">Body Spritz</a>
+      <a href="#">Boy Brow</a>
+    </div>
+
+    <div class="footer-col">
+      <a href="#">Deodorant</a>
+      <a href="#">Duffle Bag</a>
+      <a href="#">Eyeshadow Brush</a>
+      <a href="#">Futuredew</a>
+      <a href="#">Futuredew Solid</a>
+    </div>
+
+    <div class="footer-col">
+      <a href="#">Glossier You</a>
+      <a href="#">Glossier You Soie</a>
+      <a href="#">Glossier Candles</a>
+      <a href="#">Glossier Sweatshirt</a>
+      <a href="#">Glossier Utility Bag</a>
+    </div>
+
+    <div class="footer-col">
+      <a href="#">Milky Jelly Cleanser</a>
+      <a href="#">Milky Oil</a>
+      <a href="#">Mini Beauty Bag</a>
+      <a href="#">Monochromes</a>
+      <a href="#">No.1 Pencil</a>
+    </div>
+
+    <div class="footer-col">
+      <a href="#">Priming Moisturizer</a>
+      <a href="#">Stretch Foundation</a>
+      <a href="#">Stretch Concealer</a>
+      <a href="#">Super Glow</a>
+      <a href="#">Super Pure</a>
+    </div>
+
+    <div class="footer-col">
+      <a href="#">Water Bottle</a>
+      <a href="#">Wowder</a>
+      <a href="#">Wowder Brush</a>
+      <a href="#">Three Eyed Mug</a>
+    </div>
+
+  </div>
+
+<!-- FOOTER LEGAL BAR -->
+<div class="footer-bottom">
+
+  <div class="footer-bottom-left">
+    © 2026 Glossier. All rights reserved.
+  </div>
+
+  <div class="footer-bottom-right">
+    <a href="#">Privacy Policy</a>
+    <a href="#">US State Privacy Notice</a>
+    <a href="#">Terms of Use</a>
+    <a href="#">Accessibility</a>
+    <a href="#">Supply Chain Transparency</a>
+    <a href="#">Cookie Preferences</a>
+  </div>
+
+</div>
+
+</div>
+<!-- CART PAGE (HIDDEN BY DEFAULT) -->
+<div id="cartPage" class="cart-page">
+
+  <div class="cart-header">
+    <h2>Your Bag</h2>
+    <button onclick="closeCart()" class="btn-main">Close</button>
+  </div>
+
+  <div id="cartItems" class="cart-items"></div>
+
+  <div class="cart-total">
+    <h3>Total: $<span id="cartTotal">0</span></h3>
+    <button class="btn-main">Checkout</button>
+  </div>
+
+</div>
+<!-- ADMIN LOGIN -->
+<div id="adminLogin" class="admin-login">
+
+  <div class="login-box">
+    <h2>Admin Login</h2>
+
+    <input type="text" id="adminUser" placeholder="Username">
+    <input type="password" id="adminPass" placeholder="Password">
+
+    <button class="btn-main" onclick="loginAdmin()">Login</button>
+
+    <p id="loginError" style="color:red; font-size:13px;"></p>
+  </div>
+
+</div>
+<!-- ADMIN PANEL -->
+<div id="adminPanel" class="admin-panel">
+
+  <div class="admin-header">
+    <h2>Admin Dashboard</h2>
+    <button class="btn-main" onclick="logoutAdmin()">Logout</button>
+  </div>
+
+  <h3>Add Product</h3>
+
+  <input type="text" id="pName" placeholder="Product name">
+  <input type="text" id="pPrice" placeholder="Price">
+  <input type="text" id="pImg" placeholder="Image URL">
+
+  <button class="btn-main" onclick="addProduct()">Add</button>
+
+  <h3>Products</h3>
+  <div id="adminProducts"></div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
